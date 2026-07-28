@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --color-ink: var(--ink);
+  --color-brown: var(--brown);
+  --color-mocha: var(--mocha);
+  --color-gold: var(--gold);
+  --color-blush: var(--blush);
+  --color-sage: var(--sage);
+  --color-espresso: var(--espresso);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-accent: var(--font-instrument);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  /* Brand palette — 70/20/10 */
+  /* 70% — light dominates */
+  --ivory: #faf7f0;
+  --cream: #faf7f0;
+  --beige: #f3e8d7;
+  /* 20% — structure + type */
+  --ink: #2b211b;
+  --espresso: #2b211b;
+  --brown: #6b5647;
+  --mocha: #8b6f5a;
+  /* 10% — accents only */
+  --gold: #b89b5e;
+  --sage: #9aa47a;
+  --blush: #e8c8c3;
+
+  /* Semantic tokens */
+  --background: #faf7f0;
+  --foreground: #2b211b;
+  --card: #ffffff;
+  --card-foreground: #2b211b;
+  --popover: #ffffff;
+  --popover-foreground: #2b211b;
+  --primary: #2b211b;
+  --primary-foreground: #faf7f0;
+  --secondary: #f3e8d7;
+  --secondary-foreground: #2b211b;
+  --muted: #f3e8d7;
+  --muted-foreground: #6b5647;
+  --accent: #b89b5e;
+  --accent-foreground: #faf7f0;
+  --border: #e6d9c5;
+  --input: #e6d9c5;
+  --ring: #b89b5e;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+  }
+}
+
+@layer utilities {
+  .tracking-label {
+    letter-spacing: 0.22em;
+  }
+  .tracking-tightest {
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Scroll reveal animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Image mask reveal — clip-path wipe used on editorial photos */
+@keyframes mask-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.mask-reveal {
+  opacity: 0;
+}
+
+.mask-reveal.is-visible {
+  animation: mask-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 22s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .mask-reveal {
+    opacity: 1;
+    animation: none;
+    clip-path: none;
+  }
+  .ken-burns {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
