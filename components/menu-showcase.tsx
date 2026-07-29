@@ -1,5 +1,7 @@
-import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc } from '@/lib/media'
+import media from '@/public/client-media/config.json'
 
 /**
  * Editorial menu spread — no cards, no buttons.
@@ -7,6 +9,15 @@ import { Reveal } from '@/components/reveal'
  * image-left/text-right, full-bleed overlay, a two-up pairing, and text-led moments.
  */
 export function MenuShowcase() {
+  const products = {
+    cheesecake: mediaSrc(media.products?.cheesecake),
+    bento: mediaSrc(media.products?.bento),
+    matcha: mediaSrc(media.products?.matcha),
+    boba: mediaSrc(media.products?.boba),
+    soypudding: mediaSrc(media.products?.soypudding),
+    mochi: mediaSrc(media.products?.mochi),
+  }
+
   return (
     <section id="menu" className="bg-background py-28 md:py-40">
       {/* Section opener */}
@@ -36,8 +47,8 @@ export function MenuShowcase() {
         <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
           <Reveal variant="mask" className="md:col-span-7">
             <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] md:aspect-4/3">
-              <Image
-                src="/images/hero-cheesecake.png"
+              <SafeImage
+                src={products.cheesecake}
                 alt="A slice of airy Hokkaido cheesecake"
                 fill
                 sizes="(min-width: 768px) 58vw, 90vw"
@@ -66,8 +77,8 @@ export function MenuShowcase() {
       <div className="mt-24 md:mt-32">
         <Reveal variant="mask">
           <div className="relative mx-auto aspect-4/5 max-w-[110rem] overflow-hidden sm:aspect-16/10 md:aspect-21/9">
-            <Image
-              src="/images/menu-bento.png"
+            <SafeImage
+              src={products.bento}
               alt="A small decorated bento cake in an open box"
               fill
               sizes="100vw"
@@ -112,8 +123,8 @@ export function MenuShowcase() {
         <div className="mt-12 grid gap-8 sm:grid-cols-2 md:gap-12">
           <Reveal variant="mask" delay={80}>
             <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-              <Image
-                src="/images/menu-matcha.png"
+              <SafeImage
+                src={products.matcha}
                 alt="A matcha latte with latte art and rising steam"
                 fill
                 sizes="(min-width: 640px) 45vw, 90vw"
@@ -131,8 +142,8 @@ export function MenuShowcase() {
 
           <Reveal variant="mask" delay={200} className="sm:mt-16">
             <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-              <Image
-                src="/images/gallery-boba.png"
+              <SafeImage
+                src={products.boba}
                 alt="A glass of brown sugar boba milk"
                 fill
                 sizes="(min-width: 640px) 45vw, 90vw"
@@ -171,8 +182,8 @@ export function MenuShowcase() {
             </Reveal>
             <Reveal variant="mask" delay={140} className="md:col-span-7 md:order-2">
               <div className="relative aspect-4/3 overflow-hidden rounded-[2rem]">
-                <Image
-                  src="/images/menu-soypudding.png"
+                <SafeImage
+                  src={products.soypudding}
                   alt="A bowl of silky soy pudding with brown sugar and boba"
                   fill
                   sizes="(min-width: 768px) 58vw, 90vw"
@@ -205,8 +216,8 @@ export function MenuShowcase() {
           </Reveal>
           <Reveal variant="mask" delay={160} className="md:col-span-5">
             <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-              <Image
-                src="/images/menu-mochi.png"
+              <SafeImage
+                src={products.mochi}
                 alt="An assortment of dusted mochi and small pastries"
                 fill
                 sizes="(min-width: 768px) 40vw, 90vw"

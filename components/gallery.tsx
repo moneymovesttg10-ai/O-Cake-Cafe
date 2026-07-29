@@ -1,21 +1,25 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import { X } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc, PLACEHOLDER_IMAGE } from '@/lib/media'
 import { cn } from '@/lib/utils'
+import media from '@/public/client-media/config.json'
+
+const RATIOS = ['aspect-4/5', 'aspect-3/2', 'aspect-square', 'aspect-3/2', 'aspect-4/5', 'aspect-square'] as const
 
 type Shot = { src: string; alt: string; ratio: string }
 
-const SHOTS: Shot[] = [
-  { src: '/images/gallery-macro.png', alt: 'Macro close-up of a layered strawberry cream cake slice', ratio: 'aspect-4/5' },
-  { src: '/images/gallery-interior.png', alt: 'Cozy cafe interior with warm pendant lighting and a glowing pastry case', ratio: 'aspect-3/2' },
-  { src: '/images/experience-decorating.png', alt: 'Two people decorating a cake together at a cafe table', ratio: 'aspect-square' },
-  { src: '/images/menu-matcha.png', alt: 'A matcha latte with latte art', ratio: 'aspect-3/2' },
-  { src: '/images/gallery-counter.png', alt: 'A pastry box handed across the counter', ratio: 'aspect-4/5' },
-  { src: '/images/menu-mochi.png', alt: 'An assortment of mochi and pastries', ratio: 'aspect-square' },
-]
+const SHOTS: Shot[] = (media.gallery ?? [])
+  .map((src) => mediaSrc(src))
+  .filter((src) => src !== PLACEHOLDER_IMAGE)
+  .map((src, i) => ({
+    src,
+    alt: `O Cake Cafe moment ${i + 1}`,
+    ratio: RATIOS[i % RATIOS.length],
+  }))
 
 export function Gallery() {
   const [active, setActive] = useState<Shot | null>(null)
@@ -59,10 +63,12 @@ export function Gallery() {
                 )}
                 aria-label={`View image: ${shot.alt}`}
               >
-                <Image
-                  src={shot.src || '/placeholder.svg'}
+                <SafeImage
+                  src={shot.src}
                   alt={shot.alt}
                   fill
+                  unoptimized={true}
+                  referrerPolicy="no-referrer"
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -94,7 +100,14 @@ export function Gallery() {
             className="relative h-[80vh] w-full max-w-4xl overflow-hidden rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image src={active.src || '/placeholder.svg'} alt={active.alt} fill className="object-contain" />
+            <SafeImage
+              src={active.src}
+              alt={active.alt}
+              fill
+              unoptimized={true}
+              referrerPolicy="no-referrer"
+              className="object-contain"
+            />
           </div>
         </div>
       )}

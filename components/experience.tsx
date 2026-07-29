@@ -1,5 +1,7 @@
-import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc } from '@/lib/media'
+import media from '@/public/client-media/config.json'
 
 const MOMENTS = [
   {
@@ -21,8 +23,8 @@ export function Experience() {
     <section id="experience" className="relative overflow-hidden bg-espresso text-ivory">
       {/* Full-bleed editorial photo with the decorating moment */}
       <div className="relative min-h-[92svh] w-full">
-        <Image
-          src="/images/experience-decorating.png"
+        <SafeImage
+          src={mediaSrc(media.features)}
           alt="Two people decorating a cake together with piping bags at a cafe table"
           fill
           sizes="100vw"

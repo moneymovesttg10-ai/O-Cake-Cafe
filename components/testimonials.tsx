@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
+import { PLACEHOLDER_IMAGE } from '@/lib/media'
 
 type Quote = { quote: string; name: string; detail: string; avatar: string }
 
@@ -12,26 +13,27 @@ const QUOTES: Quote[] = [
       'We stumbled on it by accident and ended up staying two hours. The cheesecake is impossibly light, and the staff felt like old friends by the time we left.',
     name: 'Mia L.',
     detail: 'Found it on a walk through Chinatown',
-    avatar: '/images/avatar-1.png',
+    avatar: PLACEHOLDER_IMAGE,
   },
   {
     quote:
       'Cute, cozy, and unbelievably reasonable. My daughter decorated her own little cake and hasn’t stopped talking about it since.',
     name: 'David R.',
     detail: 'Saturday afternoon with family',
-    avatar: '/images/avatar-2.png',
+    avatar: PLACEHOLDER_IMAGE,
   },
   {
     quote:
       'A genuine hidden gem. The matcha is the real thing, and the soy pudding tastes like something my grandmother would make. I go every week now.',
     name: 'Kevin T.',
     detail: 'Regular since last spring',
-    avatar: '/images/avatar-3.png',
+    avatar: PLACEHOLDER_IMAGE,
   },
 ]
 
 export function Testimonials() {
   const [index, setIndex] = useState(0)
+  const [avatarFailed, setAvatarFailed] = useState(false)
   const next = useCallback(() => setIndex((i) => (i + 1) % QUOTES.length), [])
 
   useEffect(() => {
@@ -39,7 +41,13 @@ export function Testimonials() {
     return () => clearInterval(timer)
   }, [next])
 
+  useEffect(() => {
+    setAvatarFailed(false)
+  }, [index])
+
   const active = QUOTES[index]
+  const avatarSrc =
+    avatarFailed || !active?.avatar ? PLACEHOLDER_IMAGE : active.avatar
 
   return (
     <section className="bg-background py-28 md:py-40">
@@ -53,7 +61,7 @@ export function Testimonials() {
           className="reveal is-visible font-serif text-3xl font-medium leading-[1.12] tracking-tightest text-balance text-ink sm:text-4xl md:text-[3.25rem]"
         >
           <span className="text-gold">&ldquo;</span>
-          {active.quote}
+          {active?.quote || ''}
           <span className="text-gold">&rdquo;</span>
         </blockquote>
 
@@ -61,15 +69,18 @@ export function Testimonials() {
           <div className="flex items-center gap-4">
             <div className="relative size-12 overflow-hidden rounded-full">
               <Image
-                src={active.avatar || '/placeholder.svg'}
-                alt={active.name}
+                src={avatarSrc || PLACEHOLDER_IMAGE}
+                alt={active?.name || 'Customer'}
                 fill
+                unoptimized
+                referrerPolicy="no-referrer"
                 className="object-cover"
+                onError={() => setAvatarFailed(true)}
               />
             </div>
             <div>
-              <p className="font-semibold text-ink">{active.name}</p>
-              <p className="text-sm text-brown">{active.detail}</p>
+              <p className="font-semibold text-ink">{active?.name || 'Customer'}</p>
+              <p className="text-sm text-brown">{active?.detail || ''}</p>
             </div>
           </div>
 

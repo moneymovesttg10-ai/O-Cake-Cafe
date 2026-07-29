@@ -1,6 +1,8 @@
-import Image from 'next/image'
 import { Clock, MapPin, Phone, ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc } from '@/lib/media'
+import media from '@/public/client-media/config.json'
 
 const DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=1005+Race+St+Philadelphia+PA+19107'
@@ -70,8 +72,8 @@ export function Visit() {
           {/* Map + storefront */}
           <Reveal delay={150} className="flex flex-col gap-5">
             <div className="relative aspect-3/2 overflow-hidden rounded-3xl">
-              <Image
-                src="/images/location-storefront.png"
+              <SafeImage
+                src={mediaSrc(media.storefront)}
                 alt="The warm, glowing storefront of O Cake Cafe at dusk in Chinatown"
                 fill
                 sizes="(min-width: 768px) 45vw, 90vw"

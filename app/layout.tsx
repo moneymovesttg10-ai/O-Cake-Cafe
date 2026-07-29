@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   description:
     'O Cake Cafe blends Japanese-inspired cake craft with European pastry elegance in the heart of Chinatown, Philadelphia. Hokkaido cheesecake, matcha, mochi, soy pudding, and in-cafe cake decorating. Open daily 10:30 AM–9:00 PM.',
   generator: 'v0.app',
+  referrer: 'no-referrer',
 }
 
 export const viewport: Viewport = {
@@ -45,6 +46,9 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${fraunces.variable} ${instrument.variable} bg-background`}
     >
+      <head>
+        <meta name="referrer" content="no-referrer" />
+      </head>
       <body className="antialiased font-sans">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

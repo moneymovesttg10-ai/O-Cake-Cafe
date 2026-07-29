@@ -1,5 +1,7 @@
-import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc } from '@/lib/media'
+import media from '@/public/client-media/config.json'
 
 export function BrandStory() {
   return (
@@ -27,8 +29,8 @@ export function BrandStory() {
             className="relative md:col-span-7"
           >
             <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] md:aspect-3/2">
-              <Image
-                src="/images/story-hands.png"
+              <SafeImage
+                src={mediaSrc(media.about)}
                 alt="A pastry chef's hands smoothing icing onto a cake with a spatula"
                 fill
                 sizes="(min-width: 768px) 58vw, 100vw"

@@ -1,15 +1,17 @@
 'use client'
 
-import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
+import { SafeImage } from '@/components/safe-image'
+import { mediaSrc } from '@/lib/media'
+import media from '@/public/client-media/config.json'
 
 export function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden">
       {/* Background image */}
       <div className="absolute inset-0">
-        <Image
-          src="/images/hero-cheesecake.png"
+        <SafeImage
+          src={mediaSrc(media.hero)}
           alt="A slice of airy Hokkaido cheesecake being lifted, lit by soft window light"
           fill
           priority
