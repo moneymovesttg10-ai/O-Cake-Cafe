@@ -4,25 +4,22 @@ import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { SafeImage } from '@/components/safe-image'
+import VerticalThumbnailAutostartSlider, {
+  type VerticalSliderImage,
+} from '@/components/ui/vertical-thumbnail-autostart-slider'
 import { mediaSrc, PLACEHOLDER_IMAGE } from '@/lib/media'
-import { cn } from '@/lib/utils'
 import media from '@/public/client-media/config.json'
 
-const RATIOS = ['aspect-4/5', 'aspect-3/2', 'aspect-square', 'aspect-3/2', 'aspect-4/5', 'aspect-square'] as const
-
-type Shot = { src: string; alt: string; ratio: string }
-
-const SHOTS: Shot[] = (media.gallery ?? [])
+const SHOTS: VerticalSliderImage[] = (media.gallery ?? [])
   .map((src) => mediaSrc(src))
   .filter((src) => src !== PLACEHOLDER_IMAGE)
   .map((src, i) => ({
     src,
     alt: `O Cake Cafe moment ${i + 1}`,
-    ratio: RATIOS[i % RATIOS.length],
   }))
 
 export function Gallery() {
-  const [active, setActive] = useState<Shot | null>(null)
+  const [active, setActive] = useState<VerticalSliderImage | null>(null)
 
   useEffect(() => {
     if (!active) return
@@ -46,37 +43,17 @@ export function Gallery() {
           </Reveal>
           <Reveal delay={80} className="md:col-span-9">
             <h2 className="font-serif text-4xl font-medium leading-[1.02] tracking-tightest text-balance text-ink sm:text-5xl md:text-6xl">
-              A room you stumble into and fall for.
+              Experiences that are both delicious and memorable!
             </h2>
           </Reveal>
         </div>
 
-        <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
-          {SHOTS.map((shot, i) => (
-            <Reveal key={shot.src} delay={(i % 3) * 90} className="break-inside-avoid">
-              <button
-                type="button"
-                onClick={() => setActive(shot)}
-                className={cn(
-                  'group relative block w-full overflow-hidden rounded-2xl',
-                  shot.ratio,
-                )}
-                aria-label={`View image: ${shot.alt}`}
-              >
-                <SafeImage
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  unoptimized={true}
-                  referrerPolicy="no-referrer"
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-espresso/0 transition-colors duration-300 group-hover:bg-espresso/15" />
-              </button>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={140} className="mt-14">
+          <VerticalThumbnailAutostartSlider
+            images={SHOTS}
+            onImageClick={(image) => setActive(image)}
+          />
+        </Reveal>
       </div>
 
       {/* Lightbox */}

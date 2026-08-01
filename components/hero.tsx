@@ -30,7 +30,7 @@ export function Hero() {
             className="reveal is-visible text-[11px] font-medium uppercase tracking-label text-ivory/85"
             style={{ animationDelay: '100ms' }}
           >
-            Chinatown · Philadelphia · Est. Daily
+            Chinatown · Philadelphia · Daily Treats Made Fresh
           </p>
         </div>
       </div>
@@ -39,20 +39,19 @@ export function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 md:px-8 md:pb-32">
         <div className="max-w-4xl">
           <h1
-            className="reveal is-visible font-serif text-[3.25rem] font-medium leading-[0.98] tracking-tightest text-balance text-ivory sm:text-7xl md:text-8xl lg:text-[8.5rem]"
+            className="reveal is-visible font-serif text-[3.25rem] font-medium leading-[0.85] tracking-tightest text-balance text-ivory sm:text-7xl md:text-8xl lg:text-[8.5rem]"
             style={{ animationDelay: '250ms' }}
           >
-            Cake, the way
+            Crafted to Be Shared.
             <br />
-            it should feel.
+            Painted to Be Remembered.
           </h1>
-          <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
+          <div className="mt-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-9">
             <p
               className="reveal is-visible max-w-md font-accent text-xl italic leading-relaxed text-ivory/90 md:text-2xl"
               style={{ animationDelay: '450ms' }}
             >
-              East Asian dessert craft meets European pastry elegance — where
-              every slice becomes a small ceremony.
+              From signature painted cakes to handcrafted drinks, every creation at O Cake Cafe is made to turn sweet moments into lasting memories.
             </p>
             <a
               href="#menu"

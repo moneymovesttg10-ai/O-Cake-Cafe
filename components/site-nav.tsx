@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Phone, MapPin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -34,15 +35,21 @@ export function SiteNav() {
           : 'bg-transparent',
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 md:h-16 md:px-8">
         <a
           href="#top"
-          className={cn(
-            'font-serif text-xl font-semibold tracking-tight transition-colors duration-300 md:text-2xl',
-            scrolled ? 'text-ink' : 'text-ivory',
-          )}
+          className="relative z-10 block h-full w-[min(48vw,280px)] shrink-0 overflow-visible md:w-[340px]"
+          aria-label="O Cake Cafe — back to top"
         >
-          O Cake Cafe
+          <Image
+            src="/o-cake-logo.png"
+            alt="O Cake Cafe"
+            width={986}
+            height={323}
+            className="absolute left-0 top-1/2 h-35 w-auto max-w-none -translate-y-[44.5%] border-0 bg-transparent object-contain object-left outline-none ring-0 md:h-40"
+            priority
+            unoptimized
+          />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">
