@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
 import { Phone, MapPin } from 'lucide-react'
+import { BrandLogo } from '@/components/brand-logo'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
@@ -38,18 +38,10 @@ export function SiteNav() {
       <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 md:h-16 md:px-8">
         <a
           href="#top"
-          className="relative z-10 block h-full w-[min(48vw,280px)] shrink-0 overflow-visible md:w-[340px]"
+          className="relative z-10 flex h-full shrink-0 items-center"
           aria-label="O Cake Cafe — back to top"
         >
-          <Image
-            src="/o-cake-logo.png"
-            alt="O Cake Cafe"
-            width={986}
-            height={323}
-            className="absolute left-0 top-1/2 h-35 w-auto max-w-none -translate-y-[44.5%] border-0 bg-transparent object-contain object-left outline-none ring-0 md:h-40"
-            priority
-            unoptimized
-          />
+          <BrandLogo size="nav" priority />
         </a>
 
         <div className="hidden items-center gap-8 lg:flex">

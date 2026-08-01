@@ -1,18 +1,11 @@
-import Image from 'next/image'
+import { BrandLogo } from '@/components/brand-logo'
 
 export function SiteFooter() {
   return (
     <footer className="bg-espresso text-cream">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-8">
         <div>
-          <Image
-            src="/o-cake-logo.png"
-            alt="O Cake Cafe"
-            width={986}
-            height={323}
-            className="h-40 w-auto border-0 bg-transparent object-contain outline-none ring-0 md:h-48"
-            unoptimized
-          />
+          <BrandLogo size="footer" />
           <p className="mt-3 max-w-sm font-accent text-lg italic text-cream/70">
             Every slice is a small ceremony.
           </p>
